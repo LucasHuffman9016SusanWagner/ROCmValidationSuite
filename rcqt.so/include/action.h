@@ -38,6 +38,7 @@ public:
 	
 	virtual int property_set(const char*, const char*);
 	virtual int run(void);
+  virtual void check_property(std::string field_name, bool &return_value);
   //virtual std::vector<std::string> str_split(const std::string& str_val, const std::string& delimiter);
 
 protected:
