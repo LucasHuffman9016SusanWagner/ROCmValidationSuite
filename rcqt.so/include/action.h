@@ -27,16 +27,25 @@
 
 #include "rvsactionbase.h"
 
+
+/**
+ * @class action
+ * @ingroup RCQT
+ *
+ * @brief RCQT action implementation class
+ *
+ * Derives from rvs::actionbase and implements actual action functionality
+ * in its run() method.
+ *
+ */
 class action : public rvs::actionbase
 {
 public:
-
 
 	action();
 	virtual ~action();
 	
 	virtual int run(void);
-  virtual void check_property(std::string field_name, bool &return_value);
 
 
 protected:
