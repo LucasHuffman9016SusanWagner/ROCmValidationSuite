@@ -31,10 +31,14 @@ class action : public rvs::actionbase
 {
 public:
 
-  action();
-  virtual ~action();
 
-  virtual int run(void);
+	action();
+	virtual ~action();
+	
+	virtual int property_set(const char*, const char*);
+	virtual int run(void);
+  virtual void check_property(std::string field_name, bool &return_value);
+
 
 protected:
 
