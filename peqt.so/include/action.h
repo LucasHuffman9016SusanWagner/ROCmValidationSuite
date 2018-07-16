@@ -41,6 +41,16 @@ extern "C" {
 using std::vector;
 using std::string;
 
+/**
+ * @class action
+ * @ingroup PEQT
+ *
+ * @brief PEQT action implementation class
+ *
+ * Derives from rvs::actionbase and implements actual action functionality
+ * in its run() method.
+ *
+ */
 class action: public rvs::actionbase {
  public:
     action();
@@ -51,9 +61,9 @@ class action: public rvs::actionbase {
  private:
 
     bool bjson;
+    //! JSON root node
     void* json_root_node;
 
-    // PCIe capabilities stuff
     bool get_gpu_all_pcie_capabilities(struct pci_dev *dev, uint16_t gpu_id);
 
 
