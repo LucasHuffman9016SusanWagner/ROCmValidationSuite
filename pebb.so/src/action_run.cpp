@@ -204,22 +204,6 @@ int pebbaction::run_parallel() {
     (*it)->start();
   }
 
-//   // wait for test to complete
-//   while (brun) {
-//     if (rvs::lp::Stopping()) {
-//       RVSTRACE_
-//       brun = false;
-//     }
-//     std::this_thread::yield();
-//   }
-//
-//
-//   // signal all worker threads to stop
-//   for (auto it = test_array.begin(); it != test_array.end(); ++it) {
-//     (*it)->stop();
-//   }
-// //  sleep(10);
-
   // join all worker threads
   for (auto it = test_array.begin(); it != test_array.end(); ++it) {
     (*it)->join();
