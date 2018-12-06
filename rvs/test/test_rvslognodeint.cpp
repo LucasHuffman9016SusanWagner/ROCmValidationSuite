@@ -50,7 +50,7 @@ class ext_lognode : public rvs::LogNodeInt {
   }
 };
 
-class LogNodeTest : public ::testing::Test {
+class LogNodeIntTest : public ::testing::Test {
  protected:
   void SetUp() override {
     level_1 = new rvs::LogNodeInt("level_1", 10, nullptr);
@@ -72,6 +72,17 @@ class LogNodeTest : public ::testing::Test {
   }
 
   void TearDown() override {
+    delete level_1;
+    for (int i = 0; i < 3; i++) {
+      delete level_2[i];
+    }
+    for (int i = 0; i < 5; i++) {
+      delete level_3[i];
+    }
+    for (int i = 0; i < 2; i++) {
+      delete level_4[i];
+    }
+    delete empty;
   }
 
   // tree structure of nodes
@@ -83,7 +94,7 @@ class LogNodeTest : public ::testing::Test {
   rvs::LogNodeInt* empty;
 };
 
-TEST_F(LogNodeTest, log_node_base) {
+TEST_F(LogNodeIntTest, log_node_base) {
   std::string json_string;
   std::string exp_string;
   ext_lognode* node;
@@ -97,8 +108,8 @@ TEST_F(LogNodeTest, log_node_base) {
   EXPECT_EQ(node->get_Value(), static_cast<int>(-1));
   tmp_node = static_cast<ext_lognode*>(node->get_Parent());
   EXPECT_EQ(tmp_node, nullptr);
-  json_string = node->ToJson();
-  EXPECT_STREQ(json_string.c_str(), "\n\"empty\" : -1");
+  json_string = node->ToJson("Test ");
+  EXPECT_STREQ(json_string.c_str(), "\nTest \"empty\" : -1");
 
   // ----------------------------------------
   // check name and type for each node
