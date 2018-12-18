@@ -24,41 +24,4 @@
 ################################################################################
 
 
-add_test(NAME conf.gm.1
-  WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-  COMMAND rvs -d 3 -c conf/gm1.conf
-)
-
-add_test(NAME conf.gm.2
-  WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-  COMMAND rvs -d 3 -c conf/gm2.conf
-)
-
-add_test(NAME conf.gm.3
-  WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-  COMMAND rvs -d 3 -c conf/gm3.conf
-)
-add_test(NAME conf.gm.4
-  WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-  COMMAND rvsfail -d 3 -c conf/gm4.conf
-)
-add_test(NAME conf.gm.5
-  WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-  COMMAND rvs -d 3 -c conf/gm5.conf
-)
-add_test(NAME conf.gm.6
-  WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-  COMMAND rvsfail -d 3 -c conf/gm6.conf
-)
-add_test(NAME conf.gm.7
-  WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-  COMMAND rvs -d 3 -c conf/gm7.conf
-)
-add_test(NAME conf.gm.21
-  WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-  COMMAND rvsfail -d 3 -c conf/gm21.conf
-)
-add_test(NAME conf.gm.22
-  WORKING_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-  COMMAND rvsfail -d 3 -c conf/gm22.conf
-)
+include(tests_conf)
