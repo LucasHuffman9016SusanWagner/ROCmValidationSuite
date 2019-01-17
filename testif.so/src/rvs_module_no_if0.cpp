@@ -38,27 +38,9 @@
 
 
 extern "C" int rvs_module_has_interface(int iid) {
-  int sts = 0;
-  switch (iid) {
-  case 0:
-    break;  // i.e., no interface IF0 supported
-  case 1:
-    sts = 1;
-  }
-  return sts;
-}
-/*
-extern "C" const char* rvs_module_get_description(void) {
-  return "ROCm Validation Suite TESTIF module " __FILE__;
+  return 0;
 }
 
-extern "C" const char* rvs_module_get_config(void) {
-  return "no parameters";
-}
-
-extern "C" const char* rvs_module_get_output(void) {
-  return "no parameters";
-}
 
 extern "C" int   rvs_module_init(void* pMi) {
   assert(pMi);
@@ -76,6 +58,18 @@ extern "C" void* rvs_module_action_create(void) {
 extern "C" int   rvs_module_action_destroy(void* pAction) {
   assert(pAction);
   return 0;
+}
+/*
+extern "C" const char* rvs_module_get_description(void) {
+  return "ROCm Validation Suite TESTIF module " __FILE__;
+}
+
+extern "C" const char* rvs_module_get_config(void) {
+  return "no parameters";
+}
+
+extern "C" const char* rvs_module_get_output(void) {
+  return "no parameters";
 }
 
 extern "C" int rvs_module_action_property_set(
