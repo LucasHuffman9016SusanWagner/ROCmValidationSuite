@@ -160,8 +160,7 @@ link_directories(${RVS_LIB_DIR} ${ROCR_LIB_DIR} ${ROCBLAS_LIB_DIR} ${ROCM_SMI_LI
 ## additional libraries
 set (PROJECT_LINK_LIBS rvslibrt rvslib libpthread.so libpci.so libm.so)
 
-set(SOURCES src/rvs_module.cpp src/action.cpp
-            src/iet_worker.cpp src/blas_worker.cpp src/log_worker.cpp)
+set(SOURCES src/rvs_module.cpp src/action.cpp src/iet_worker.cpp )
 
 ## define target
 add_library( ${RVS_TARGET} SHARED ${SOURCES})
